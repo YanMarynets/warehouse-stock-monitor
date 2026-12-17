@@ -24,14 +24,15 @@ export async function fetchAllProducts() {
       throw new Error("Unexpected API response: missing products list.");
     }
 
-    for (const product of productsPage) {
+    productsPage.forEach(product => {
       const { SupplierID, CategoryID, Category, Supplier, ...rest } = product ?? {};
+
       allProducts.push({
         ...rest,
         Category: { CategoryID, CategoryName: Category?.CategoryName ?? "" },
         Supplier: { SupplierID, CompanyName: Supplier?.CompanyName ?? "" },
       });
-    }
+    });
 
     const nextLink = data["@odata.nextLink"];
 
