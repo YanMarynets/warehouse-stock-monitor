@@ -8,6 +8,8 @@ Live Demo: https://yanmarynets.github.io/warehouse-stock-monitor/
 
 The project is implemented with plain HTML, CSS, and JavaScript (ES modules), without frameworks or build tools.
 
+Development time: Approximately 7 hours.
+
 ## Features
 
 - **Product data loading:** Fetches product records from the Northwind OData V4 API, including related category and supplier names.
@@ -41,8 +43,8 @@ No external JavaScript libraries, frameworks, or build tools are used.
 ├── main.js             # App entry point: state, rendering, events, initialization
 ├── product.js          # Product class (data mapping, reorder rule, stock value)
 ├── fetchProducts.js    # Fetches all products from the OData API with pagination
-├── sql/queries.sql     # SQL queries for the assignment (currently empty)
-├── AI_NOTES.md         # Notes about AI usage for the assignment (incomplete)
+├── sql/queries.sql     # SQL queries for the assignment
+├── AI_NOTES.md         # Notes about AI usage for the assignment
 └── README.md           # Project documentation
 ```
 
