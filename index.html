@@ -2,9 +2,95 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Title</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse Stock Monitor</title>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <div class="app">
+    <header class="app-header">
+      <p class="eyebrow">Warehouse overview</p>
+      <h1>Warehouse Stock Monitor</h1>
+      <p class="app-subtitle">Track stock levels and spot products that need reordering.</p>
+    </header>
 
+    <section class="status" aria-live="polite">
+      <p id="status-message" class="status-message" role="status">Loading products...</p>
+    </section>
+
+    <section class="controls" aria-label="Table controls">
+      <div class="control">
+        <label for="category-filter">Category</label>
+        <select id="category-filter" name="category-filter">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="name-search">Search by name</label>
+        <input
+          id="name-search"
+          name="name-search"
+          type="search"
+          placeholder="e.g. Chai"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="control">
+        <label for="sort-by">Sort by</label>
+        <select id="sort-by" name="sort-by">
+          <option value="none">Default</option>
+          <option value="price">Price</option>
+          <option value="stock">Stock</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="sort-direction">Order</label>
+        <select id="sort-direction" name="sort-direction">
+          <option value="asc">Ascending</option>
+          <option value="desc">Descending</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="Stock summary">
+      <div class="summary-card">
+        <p class="summary-label">Products shown</p>
+        <p id="summary-count" class="summary-value">0</p>
+      </div>
+      <div class="summary-card">
+        <p class="summary-label">Need reorder</p>
+        <p id="summary-reorder" class="summary-value">0</p>
+      </div>
+      <div class="summary-card">
+        <p class="summary-label">Stock value</p>
+        <p id="summary-value" class="summary-value">0.00</p>
+      </div>
+    </section>
+
+    <section class="table-section" aria-label="Products table">
+      <div class="table-wrapper">
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Category</th>
+              <th scope="col">Supplier</th>
+              <th scope="col">Price</th>
+              <th scope="col">Stock</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="products-table-body">
+            <!-- Product rows will be rendered here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
